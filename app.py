@@ -44,7 +44,7 @@ CREATE TABLE IF NOT EXISTS nonces(nonce TEXT PRIMARY KEY);
 CREATE TABLE IF NOT EXISTS webhook_events(id TEXT PRIMARY KEY);
 CREATE TABLE IF NOT EXISTS chats(session TEXT PRIMARY KEY, messages TEXT, history TEXT);
 """)
-DB_LOCK = threading.Lock()  # ponytail: one connection behind one global lock; fine for a single instance
+DB_LOCK = threading.Lock()  # limit: one connection behind one global lock; fine for a single instance
 DAILY = {"day": None, "n": 0}
 
 

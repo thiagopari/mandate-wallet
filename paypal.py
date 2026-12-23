@@ -139,7 +139,7 @@ def _fake(method, path, body):
         sid = "SETUP-MOCK-" + uuid.uuid4().hex[:10].upper()
         ctx = body["payment_source"]["paypal"]["experience_context"]
         _fake_tokens[sid] = "setup"
-        # ponytail: mock approves instantly, so approve_url is the return_url
+        # limit: mock approves instantly, so approve_url is the return_url
         return {"id": sid, "status": "PAYER_ACTION_REQUIRED",
                 "links": [{"rel": "approve", "href": ctx["return_url"]}]}
     if method == "POST" and path == "/v3/vault/payment-tokens":

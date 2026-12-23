@@ -104,7 +104,7 @@ Verify (skip in MOCK) → 400 if bad. Dedupe on event id. `PAYMENT.CAPTURE.COMPL
 Decision statuses: `paid`, `pending`, `blocked`, `declined`, `failed`, `refunded`.
 
 ## SQLite (`DB_PATH`, default `mandate.db`)
-`wallets(session pk, vault_id, customer_id, payer_email, pending_setup_id, demo, connected_at)`, `mandates(id pk, session, body, sig, revoked_at)`, `decisions(id pk, session, mandate_id, intent, intent_sig, outcome, reason, checks, amount, merchant, status, approved_by, paypal, receipt, receipt_sig, created_at)`, `nonces(nonce pk)`, `webhook_events(id pk)`, `chats(session pk, messages, history)`. JSON columns as text. One connection + one global lock (`# ponytail:` comment).
+`wallets(session pk, vault_id, customer_id, payer_email, pending_setup_id, demo, connected_at)`, `mandates(id pk, session, body, sig, revoked_at)`, `decisions(id pk, session, mandate_id, intent, intent_sig, outcome, reason, checks, amount, merchant, status, approved_by, paypal, receipt, receipt_sig, created_at)`, `nonces(nonce pk)`, `webhook_events(id pk)`, `chats(session pk, messages, history)`. JSON columns as text. One connection + one global lock (`# limit:` comment).
 
 ## Agent (`agent.py`)
 - `client.beta.messages.create(model=MODEL, max_tokens=4000, system=SYSTEM, tools=TOOLS, output_config={"effort": "low"}, cache_control={"type": "ephemeral"}, betas=["server-side-fallback-2026-07-01"], fallbacks="default", messages=...)`. Verified live. No `thinking`, no `tool_choice` (auto). `MODEL` env, default `claude-opus-5-5`.
